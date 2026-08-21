@@ -237,7 +237,8 @@ export function pep723Dependencies(root: MystRoot): string[] {
   );
   if (!block) return [];
   const toml = block[1].replace(/^#\s?/gm, "");
-  const deps = toml.match(/dependencies\s*=\s*\[([^\]]*)\]/);
+  // the closing `]` must end a line — an extras bracket (`rich[jupyter]`) doesn't
+  const deps = toml.match(/dependencies\s*=\s*\[([\s\S]*?)\]\s*$/m);
   if (!deps) return [];
   return [...deps[1].matchAll(/"([^"]+)"|'([^']+)'/g)].map((m) => m[1] ?? m[2]);
 }
@@ -248,17 +249,27 @@ export function pep723Dependencies(root: MystRoot): string[] {
  * before the rest of the document executes ("Run all" and `?run` go
  * top-to-bottom; manual readers see the install cell first).
  *
- * ponytail: version pins and markers are stripped ("pandas==3.0.3" → "pandas")
- * — Pyodide ships fixed builds of compiled packages, so micropip usually can't
- * honor exact pins; installing by name lets it resolve what the runtime has.
- * Extras (`pkg[extra]`) survive. Honoring pins when satisfiable is micropip's
- * call anyway, not ours.
+ * Version pins, extras and URL refs are passed through to micropip, which
+ * decides whether it can honor them (Pyodide's bundled compiled packages are
+ * fixed builds, so a pin it can't satisfy is a visible install error rather
+ * than a silently different version). Environment markers are dropped: they
+ * contain spaces, and `%pip install` splits the line on whitespace.
+ *
+ * ponytail: uv's `pkg@1.2.3` shorthand is rewritten to PEP 508 `pkg==1.2.3`;
+ * a real URL ref (`pkg @ https://…`) is left alone.
  */
 export function withPep723Deps(root: MystRoot): MystRoot {
   const names = [
     ...new Set(
       pep723Dependencies(root)
-        .map((d) => d.replace(/\s*[=<>!~;@].*$/, "").trim())
+        .map((d) =>
+          d
+            .split(";")[0]
+            .replace(/\s*@\s*(.+)$/, (_, ref: string) =>
+              /^[a-z][a-z0-9+.-]*:/i.test(ref) ? `@${ref}` : `==${ref}`,
+            )
+            .replace(/\s+/g, ""),
+        )
         .filter(Boolean),
     ),
   ];

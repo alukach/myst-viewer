@@ -262,13 +262,15 @@ describe("PEP 723 inline script metadata", () => {
     ]);
   });
 
-  it("prepends a %pip install cell with version pins stripped", () => {
+  it("prepends a %pip install cell that keeps version pins", () => {
     const root = withPep723Deps(parseMarkdown(mdWithBlock));
     const first = (root.children as Node[])[0];
     expect(first.kind).toBe("notebook-code");
     const code = first.children?.find((n) => n.type === "code");
     expect(code?.executable).toBe(true);
-    expect(code?.value).toContain("%pip install -q pandas lonboard pyarrow duckdb");
+    expect(code?.value).toContain(
+      "%pip install -q pandas==3.0.3 lonboard==0.16.0 pyarrow>=24 duckdb",
+    );
     // keys stay distinct so output routing can't collide
     const keys = findAll(root as Node, (n) => n.type === "block").map((b) => b.key);
     expect(new Set(keys).size).toBe(keys.length);
@@ -282,7 +284,29 @@ describe("PEP 723 inline script metadata", () => {
     const pipLine = value.split("\n").find((l) => l.includes("%pip install"))!;
     // nothing after `%pip install` may look like a comment token
     expect(pipLine).not.toContain("#");
-    expect(pipLine.trim()).toBe("%pip install -q pandas lonboard pyarrow duckdb");
+    expect(pipLine.trim()).toBe(
+      "%pip install -q pandas==3.0.3 lonboard==0.16.0 pyarrow>=24 duckdb",
+    );
+  });
+
+  it("rewrites uv's pkg@version shorthand, drops markers, keeps URL refs", () => {
+    const md = `# Doc\n\n\`\`\`{code-cell} python\n${
+      "# /// script\n" +
+      "# dependencies = [\n" +
+      '#     "lonboard@0.17.0-beta.1",\n' +
+      '#     "duckdb ; python_version >= 3.12",\n' +
+      '#     "mypkg @ https://example.com/mypkg-1.0-py3-none-any.whl",\n' +
+      '#     "rich[jupyter]",\n' +
+      "# ]\n" +
+      "# ///"
+    }\nimport duckdb\n\`\`\`\n`;
+    const value = (withPep723Deps(parseMarkdown(md)).children as Node[])[0].children!.find(
+      (n) => n.type === "code",
+    )!.value!;
+    expect(value.split("\n").find((l) => l.includes("%pip install"))!.trim()).toBe(
+      "%pip install -q lonboard==0.17.0-beta.1 duckdb " +
+        "mypkg@https://example.com/mypkg-1.0-py3-none-any.whl rich[jupyter]",
+    );
   });
 
   it("composes with withSourceUrl without shadowing the document's first cell", () => {

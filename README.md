@@ -97,8 +97,11 @@ executes:
 # ///
 ```
 
-Version pins are stripped (Pyodide ships fixed builds, so micropip usually
-can't honor exact pins); packages install by name. See the `pep723.md` demo.
+Pins, extras and URL refs pass through to micropip as written (uv's
+`pkg@1.2.3` shorthand becomes `pkg==1.2.3`); environment markers are dropped,
+since `%pip install` splits on whitespace. Pyodide's bundled compiled packages
+are fixed builds, so a pin it can't satisfy surfaces as an install error. See
+the `pep723.md` demo.
 
 ### Hiding code that still runs
 
