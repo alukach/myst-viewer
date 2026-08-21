@@ -10,7 +10,7 @@ dependencies:
     version: 5.2.8
   '@myst-theme/jupyter':
     specifier: 1.3.1
-    version: 1.3.1(@types/node@24.13.2)(@types/react-dom@18.3.7)(@types/react@18.3.31)(crypto@1.0.1)(mapbox-gl@1.13.3)(react-dom@18.3.1)(react@18.3.1)(typescript@6.0.3)(webpack@5.108.3)
+    version: 1.3.1(@types/node@24.13.2)(@types/react-dom@18.3.7)(@types/react@18.3.31)(crypto@1.0.1)(mapbox-gl@1.13.3)(react-dom@18.3.1)(react@18.3.1)(typescript@6.0.3)(webpack@5.109.2)
   '@myst-theme/providers':
     specifier: ^1.3.1
     version: 1.3.1(@types/react-dom@18.3.7)(@types/react@18.3.31)(myst-common@1.10.0)(myst-config@1.10.0)(myst-frontmatter@1.10.0)(react-dom@18.3.1)(react@18.3.1)
@@ -56,25 +56,25 @@ devDependencies:
     specifier: ^24.13.2
     version: 24.13.2
   '@types/react':
-    specifier: ^18.3.12
+    specifier: ^18.3.31
     version: 18.3.31
   '@types/react-dom':
-    specifier: ^18.3.1
+    specifier: ^18.3.7
     version: 18.3.7(@types/react@18.3.31)
   '@vitejs/plugin-react':
-    specifier: ^6.0.2
+    specifier: ^6.0.3
     version: 6.0.3(vite@8.1.0)
   jsdom:
     specifier: ^29.1.1
     version: 29.1.1
   typescript:
-    specifier: ~6.0.2
+    specifier: ~6.0.3
     version: 6.0.3
   vite:
     specifier: ^8.1.0
     version: 8.1.0(@types/node@24.13.2)
   vitest:
-    specifier: ^4.1.5
+    specifier: ^4.1.9
     version: 4.1.9(@types/node@24.13.2)(jsdom@29.1.1)(vite@8.1.0)
 
 packages:
@@ -2057,11 +2057,11 @@ packages:
     resolution: {integrity: sha512-cWg0Bb+QKmyHPnCpvF+/3u+ZU0jkTQ62qGr56ReujzCCIIRoXo3GP81TdzzrDTGM9tTZP/i91sUyC+7Od8b4Ow==}
     dependencies:
       '@jupyterlab/services': 7.6.1(react@18.3.1)
-      '@lumino/coreutils': 2.2.2
+      '@lumino/coreutils': 2.2.3
       '@lumino/messaging': 2.0.4
       '@lumino/widgets': 2.8.0
       '@types/backbone': 1.4.23
-      '@types/lodash': 4.17.24
+      '@types/lodash': 4.17.25
       backbone: 1.2.3
       base64-js: 1.5.1
       jquery: 3.7.1
@@ -2094,10 +2094,10 @@ packages:
     resolution: {integrity: sha512-18L+DIpaaHln1EZZYcTYIQe05I3Rw9JthoqCmQCZnbX/yrNVJTVW9O7Lg4BSrB1bLDVXBRyu+sqzKY6o7G+jFg==}
     dependencies:
       '@jupyter-widgets/base': 4.1.7(react@18.3.1)
-      '@lumino/algorithm': 2.0.4
-      '@lumino/domutils': 2.0.4
+      '@lumino/algorithm': 2.0.5
+      '@lumino/domutils': 2.0.5
       '@lumino/messaging': 2.0.4
-      '@lumino/signaling': 2.1.5
+      '@lumino/signaling': 2.1.6
       '@lumino/widgets': 2.8.0
       d3-format: 1.4.5
       jquery: 3.7.1
@@ -3348,6 +3348,10 @@ packages:
     resolution: {integrity: sha512-gddBhESPqu25KWLeAK9Kz8tS9Ph7P45i0CNG7Ia4XMhK9PHLtTsBdJTC9jP+MqhbzC8zDT/4ekvYRV9ojRPj7Q==}
     dev: false
 
+  /@lumino/algorithm@2.0.5:
+    resolution: {integrity: sha512-yW5k0IRrNlNDL9/hLOPr0XaMYf7YSZ5a/uJ++a92ziBe7v7a3xzBJ1+Awhb6fMyanE0Mz97UOQIsHa3vWB0UQA==}
+    dev: false
+
   /@lumino/application@2.4.9:
     resolution: {integrity: sha512-7TvwwgcB3+cyTAgfHA7vbLkRvwJMEcWRZAN5NirBu5Jh7itVCaNIWMtsr4wUn4lPqyANHpfzcd3hKx56JKNrVg==}
     dependencies:
@@ -3408,6 +3412,12 @@ packages:
       '@lumino/algorithm': 2.0.4
     dev: false
 
+  /@lumino/coreutils@2.2.3:
+    resolution: {integrity: sha512-YxmayMeq8VJCPqo1okpsA3oOoz0eZeG5qedOLmopm+N/GwQT7S34QPPts49omVUwTJ0Xo8fGzOsxnS/LwnVl1Q==}
+    dependencies:
+      '@lumino/algorithm': 2.0.5
+    dev: false
+
   /@lumino/disposable@1.10.4:
     resolution: {integrity: sha512-4ZxyYcyzUS+ZeB2KAH9oAH3w0DUUceiVr+FIZHZ2TAYGWZI/85WlqJtfm0xjwEpCwLLW1TDqJrISuZu3iMmVMA==}
     dependencies:
@@ -3427,6 +3437,10 @@ packages:
 
   /@lumino/domutils@2.0.4:
     resolution: {integrity: sha512-naYGUQn3e0CLtz/tjKOZP8SOBg0SW7EguhkxLpNUXlVUvx7rVsfr0VI22FVL+jgI0FbxXpEkxpSMxtK73jxJAg==}
+    dev: false
+
+  /@lumino/domutils@2.0.5:
+    resolution: {integrity: sha512-4zsSqWqAHvOFJTtvyAZsQu7qL5ZZRu37mTzppZNAI3a91jlIben3NbAMGZiyZeAnv3b9Z7S5sPOVWZKkJyhegg==}
     dev: false
 
   /@lumino/dragdrop@1.14.5(crypto@1.0.1):
@@ -3495,6 +3509,13 @@ packages:
     dependencies:
       '@lumino/algorithm': 2.0.4
       '@lumino/coreutils': 2.2.2
+    dev: false
+
+  /@lumino/signaling@2.1.6:
+    resolution: {integrity: sha512-PEB2nuNyippF/vj28oiDm7Zy8vAeVq07NE59L79GhaTe9i37TCjtA3+67DJnVGn1+fQPfexs6HdrY/90JFFwiw==}
+    dependencies:
+      '@lumino/algorithm': 2.0.5
+      '@lumino/coreutils': 2.2.3
     dev: false
 
   /@lumino/virtualdom@1.14.3:
@@ -3665,7 +3686,7 @@ packages:
       unist-util-select: 4.0.3
     dev: false
 
-  /@myst-theme/jupyter@1.3.1(@types/node@24.13.2)(@types/react-dom@18.3.7)(@types/react@18.3.31)(crypto@1.0.1)(mapbox-gl@1.13.3)(react-dom@18.3.1)(react@18.3.1)(typescript@6.0.3)(webpack@5.108.3):
+  /@myst-theme/jupyter@1.3.1(@types/node@24.13.2)(@types/react-dom@18.3.7)(@types/react@18.3.31)(crypto@1.0.1)(mapbox-gl@1.13.3)(react-dom@18.3.1)(react@18.3.1)(typescript@6.0.3)(webpack@5.109.2):
     resolution: {integrity: sha512-2TWhiR6gCgLHillLJ6T7e76l/D79e3sercI8L8dv8blFPCIVWBcO1C+kGQrohwZmshd2NHYr4rsNWm8hnO0SwA==}
     engines: {node: '>=20'}
     peerDependencies:
@@ -3683,7 +3704,7 @@ packages:
       '@types/react-dom': 18.3.7(@types/react@18.3.31)
       buffer: 6.0.3
       classnames: 2.5.1
-      jupyterlab-plotly: 5.24.1(crypto@1.0.1)(mapbox-gl@1.13.3)(react@18.3.1)(webpack@5.108.3)
+      jupyterlab-plotly: 5.24.1(crypto@1.0.1)(mapbox-gl@1.13.3)(react@18.3.1)(webpack@5.109.2)
       myst-common: 1.10.0
       myst-config: 1.10.0
       myst-frontmatter: 1.10.0
@@ -3750,12 +3771,13 @@ packages:
     resolution: {integrity: sha512-Gy1BAY86+Xfu1Na1aYHAm9JymITEojce8+q7d5MNRTDEaEHO0ByT5+ojX2Zv+7ByNRu+uDSz/OhV0D/wIAG4pQ==}
     dev: false
 
-  /@napi-rs/wasm-runtime@1.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1):
-    resolution: {integrity: sha512-ZLv/JdUfkvOy9eCnnBaGfiO+XimbjebAeO+MRQqD/B+FR1tnRN0tpKSJHRbE8sFfS6aqsXZ67TQjfwfsxULVbg==}
+  /@napi-rs/wasm-runtime@1.2.3(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1):
+    resolution: {integrity: sha512-UMduMbqO5s5zF2NkNacMT/yK5Y5QiKvWr2+50bzIIxFDwVJ2h49b+oyjaCGPhJxd2/gC2x39EHv/gHVuu36x2Q==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
     requiresBuild: true
     peerDependencies:
-      '@emnapi/core': ^1.7.1
-      '@emnapi/runtime': ^1.7.1
+      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
+      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.1
@@ -5352,7 +5374,7 @@ packages:
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.1
-      '@napi-rs/wasm-runtime': 1.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
+      '@napi-rs/wasm-runtime': 1.2.3(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
     dev: true
     optional: true
 
@@ -5859,6 +5881,10 @@ packages:
     resolution: {integrity: sha512-gIW7lQLZbue7lRSWEFql49QJJWThrTFFeIMJdp3eH4tKoxm1OvEPg02rm4wCCSHS0cL3/Fizimb35b7k8atwsQ==}
     dev: false
 
+  /@types/lodash@4.17.25:
+    resolution: {integrity: sha512-+K1NIO8I+F9/wNulfVvu23QYd0Pe9/OCqRrim4NoYIf1VoEDL90Ve4ClzpyqBLc7NpGGWRvYNCKZ1BE/Jpf8dQ==}
+    dev: false
+
   /@types/mapbox__point-geometry@0.1.4:
     resolution: {integrity: sha512-mUWlSxAmYLfwnRBmgYV86tgYmMIICX4kza8YnE/eIlywGe2XoOxlpVnXWwir92xRLjwyarqwpu2EJKD2pk0IUA==}
     dev: false
@@ -5886,6 +5912,12 @@ packages:
     resolution: {integrity: sha512-fRa09kZTgu8o71KFcDjUFuc7F+dEbZYZmkI0mg5YBTRs0yMKjYHsq/c0urDKeDb+D5qVgXOdFcuu+DZPKOITwA==}
     dependencies:
       undici-types: 7.18.2
+
+  /@types/node@24.13.3:
+    resolution: {integrity: sha512-Dh8vAsV36ig5wa9OX4pXvMc9D3Veibfw2wix0CUwYODLD8nkj9UsLjASr49nPg+2eKzxhBV+v7L8pXvT4e639Q==}
+    dependencies:
+      undici-types: 7.18.2
+    dev: false
 
   /@types/parse5@6.0.3:
     resolution: {integrity: sha512-SuT16Q1K51EAVPz1K29DJ/sXjhSQ0zjvsypYJ6tlwVsRV9jwW5Adq2ch8Dq8kDBCkYnELS7N7VNCSB5nC56t/g==}
@@ -6180,15 +6212,6 @@ packages:
       acorn-walk: 8.3.5
     dev: false
 
-  /acorn-import-phases@1.0.4(acorn@8.17.0):
-    resolution: {integrity: sha512-wKmbr/DDiIXzEOiWrTTUcDm24kQ2vGfZQvM2fwg2vXqR5uW6aapr7ObPtj1th32b9u90/Pf4AItvdTh42fBmVQ==}
-    engines: {node: '>=10.13.0'}
-    peerDependencies:
-      acorn: ^8.14.0
-    dependencies:
-      acorn: 8.17.0
-    dev: false
-
   /acorn-walk@7.2.0:
     resolution: {integrity: sha512-OPdCF6GsMIP+Az+aWfAAOEt2/+iVDKE7oy6lJ098aoe59oAmK76qV6Gw60SbZ8jHuG2wH058GF4pLFbYamYrVA==}
     engines: {node: '>=0.4.0'}
@@ -6209,6 +6232,12 @@ packages:
 
   /acorn@8.17.0:
     resolution: {integrity: sha512-xRQbDb9BnwDafYNn6Vwl839DYVjqXYb1XVGtWAZ1kcDc6iwAL4hg3B1dZlRiuENFeO2H53gFG3in621AdERVAg==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
+    dev: false
+
+  /acorn@8.18.0:
+    resolution: {integrity: sha512-lGq+9yr1/GuAWaVYIHRjvvySG5/4VfKIvC8EWxStPdcDh/Ka7FG3twP6v4d5BkravUilhIAsG4Qj83t02LWUPQ==}
     engines: {node: '>=0.4.0'}
     hasBin: true
     dev: false
@@ -6534,6 +6563,12 @@ packages:
     hasBin: true
     dev: false
 
+  /baseline-browser-mapping@2.11.17:
+    resolution: {integrity: sha512-KAUDn1OSS0fmPlGO+NOUMRcOQ/b/shUBH3OgkG73mPgdf+JD/BQ6fHboGxNOxnUmlwcq+lLq3dTkayRPuSfXwg==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+    dev: false
+
   /bidi-js@1.0.3:
     resolution: {integrity: sha512-RKshQI1R3YQ+n9YJz2QQ147P66ELpa1FQEg20Dk8oW9t2KgLbpDLLp9aGZ7y8WHSshDknG0bknqGw5/tyCs5tw==}
     dependencies:
@@ -6591,6 +6626,18 @@ packages:
       electron-to-chromium: 1.5.381
       node-releases: 2.0.50
       update-browserslist-db: 1.2.3(browserslist@4.28.4)
+    dev: false
+
+  /browserslist@4.28.8:
+    resolution: {integrity: sha512-V2NpofLblG64mfOtSgDhOJESZEGogzDMBv/q+W6oc4LXWP/q75eOXoOaaOu1EOadB9U4Bwx/e0yzbvwKH8zalA==}
+    engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
+    hasBin: true
+    dependencies:
+      baseline-browser-mapping: 2.11.17
+      caniuse-lite: 1.0.30001809
+      electron-to-chromium: 1.5.412
+      node-releases: 2.0.53
+      update-browserslist-db: 1.3.1(browserslist@4.28.8)
     dev: false
 
   /bs-logger@0.2.6:
@@ -6660,6 +6707,10 @@ packages:
 
   /caniuse-lite@1.0.30001799:
     resolution: {integrity: sha512-hG1bReV+OUU+MOqK4t/ZWI0tZOyz3rqS9XuhOUz1cIcbwBKjOyJEJuw9ER5JuNyqxNk8u/JUVbGibBOL1yrjFw==}
+    dev: false
+
+  /caniuse-lite@1.0.30001809:
+    resolution: {integrity: sha512-xxWVywk6a6Arlk+hymeycyn/VgqEfLDxupvhH/xiY5SJ/18kmi9o6MiO320DCUzypORHLtvh0I4i04tUhCNHNQ==}
     dev: false
 
   /canvas-fit@1.5.0:
@@ -6746,7 +6797,7 @@ packages:
       gc-hook: 0.3.1
       proxy-target: 3.0.2
     optionalDependencies:
-      ws: 8.21.0
+      ws: 8.21.3
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -7002,7 +7053,7 @@ packages:
     resolution: {integrity: sha512-X1xgQhkZ9n94WDwntqst5D/FKkmiU0GlJSFZSV3kLvyJ1WC5VeyoXDOuleUD+SIuH9C7W05is++0Woh0CGfKjQ==}
     dev: false
 
-  /css-loader@7.1.4(webpack@5.108.3):
+  /css-loader@7.1.4(webpack@5.109.2):
     resolution: {integrity: sha512-vv3J9tlOl04WjiMvHQI/9tmIrCxVrj6PFbHemBB1iihpeRbi/I4h033eoFIhwxBBqLhI0KYFS7yvynBFhIZfTw==}
     engines: {node: '>= 18.12.0'}
     peerDependencies:
@@ -7022,7 +7073,7 @@ packages:
       postcss-modules-values: 4.0.0(postcss@8.5.16)
       postcss-value-parser: 4.2.0
       semver: 7.8.5
-      webpack: 5.108.3(postcss@8.5.16)
+      webpack: 5.109.2(postcss@8.5.16)
     dev: false
 
   /css-selector-parser@1.4.1:
@@ -7713,6 +7764,10 @@ packages:
     resolution: {integrity: sha512-n9Wa6yB+vDsGuA8AKbl/0z7HbvWqt5jxIdvr1IUicd0ryPrk7/xzwqLv8D9AbbvZ6avVNtXYLTfmgFHkwkyelg==}
     dev: false
 
+  /electron-to-chromium@1.5.412:
+    resolution: {integrity: sha512-z4rMe3esBzlzovKHj4gxJnsCGZRK5l4baUvm+gCGJBPE+gsyUMKsuU9tnEUtI1dOebXz1ytAPGjvXhmQ7rIPwA==}
+    dev: false
+
   /element-size@1.1.1:
     resolution: {integrity: sha512-eaN+GMOq/Q+BIWy0ybsgpcYImjGIdNLyjLFJU4XsLHXYQao5jCNb36GyN6C2qwmDDYSfIBmKpPpr4VnBdLCsPQ==}
     dev: false
@@ -7742,8 +7797,8 @@ packages:
       once: 1.4.0
     dev: false
 
-  /enhanced-resolve@5.24.1:
-    resolution: {integrity: sha512-7DdUaTjmNwMcH2gLr1qycesKII3BK4RLy/mdAb7x10Lq7bR4aNKHt1BR1ZALSv0rPM/hF5wYF0PhGop/rJm8vw==}
+  /enhanced-resolve@5.24.5:
+    resolution: {integrity: sha512-L1l8TNvomm6UVW5B253AGxQagSQr+vGwhMlrrfRS2qmhx46AMpMVJKQYLvWYbysTMY8VoicOvzHzoHMbyzB+4A==}
     engines: {node: '>=10.13.0'}
     dependencies:
       graceful-fs: 4.2.11
@@ -7863,6 +7918,11 @@ packages:
 
   /es-module-lexer@2.2.0:
     resolution: {integrity: sha512-3lGxdTXCLfe1MYfTz1y2ksAAUM4NAOP6rPEjxGJVKO7TZ5+tvHCaQWGpC4Y3IXvW3ece0Cz1cIP4FWBxOnGCTQ==}
+    dev: true
+
+  /es-module-lexer@2.3.2:
+    resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
+    dev: false
 
   /es-object-atoms@1.1.2:
     resolution: {integrity: sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==}
@@ -9629,7 +9689,7 @@ packages:
     resolution: {integrity: sha512-7vuh85V5cdDofPyxn58nrPjBktZo0u9x1g8WtjQol+jZDaE+fhN+cIvTj11GndBnMnyfrUOG1sZQxCdjKh+DKg==}
     engines: {node: '>= 10.13.0'}
     dependencies:
-      '@types/node': 24.13.2
+      '@types/node': 24.13.3
       merge-stream: 2.0.0
       supports-color: 8.1.1
     dev: false
@@ -9768,7 +9828,7 @@ packages:
       whatwg-encoding: 2.0.0
       whatwg-mimetype: 3.0.0
       whatwg-url: 11.0.0
-      ws: 8.21.0
+      ws: 8.21.3
       xml-name-validator: 4.0.0
     transitivePeerDependencies:
       - bufferutil
@@ -9869,7 +9929,7 @@ packages:
     engines: {node: '>=0.10.0'}
     dev: false
 
-  /jupyterlab-plotly@5.24.1(crypto@1.0.1)(mapbox-gl@1.13.3)(react@18.3.1)(webpack@5.108.3):
+  /jupyterlab-plotly@5.24.1(crypto@1.0.1)(mapbox-gl@1.13.3)(react@18.3.1)(webpack@5.109.2):
     resolution: {integrity: sha512-okiu9UUR/8Tz/93c7ArHHF23O/GyDMUpuf2lqLPDu0J/8L0wQYetdu10C8jSMiCy3m6kJF+Hx0o/b0dqRLUX7g==}
     dependencies:
       '@jupyter-widgets/base': 6.0.11(react@18.3.1)
@@ -9877,7 +9937,7 @@ packages:
       '@lumino/messaging': 1.10.3
       '@lumino/widgets': 1.37.2(crypto@1.0.1)
       lodash: 4.18.1
-      plotly.js: 2.35.3(mapbox-gl@1.13.3)(webpack@5.108.3)
+      plotly.js: 2.35.3(mapbox-gl@1.13.3)(webpack@5.109.2)
     transitivePeerDependencies:
       - '@rspack/core'
       - bufferutil
@@ -10077,11 +10137,6 @@ packages:
     resolution: {integrity: sha512-C7bfi1UZmoj8+PQx22XyeXCuBlokoyWQL5pWSP+EI6nzRylyThouddufc2c1NDIcP9k5agmN9fLpA7VNJfIiqw==}
     dependencies:
       uc.micro: 1.0.6
-    dev: false
-
-  /loader-runner@4.3.2:
-    resolution: {integrity: sha512-DFEqQ3ihfS9blba08cLfYf1NRAIEm+dDjic073DRDc3/JspI/8wYmtDsHwd3+4hwvdxSK7PGaElfTmm0awWJ4w==}
-    engines: {node: '>=6.11.5'}
     dev: false
 
   /localforage-memoryStorageDriver@0.9.2:
@@ -10468,7 +10523,7 @@ packages:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
     dev: false
 
-  /minimizer-webpack-plugin@5.6.1(postcss@8.5.16)(webpack@5.108.3):
+  /minimizer-webpack-plugin@5.6.1(postcss@8.5.16)(webpack@5.109.2):
     resolution: {integrity: sha512-DoeAZz8Q1C1znwsUzej1fdoi4jCf7/+Em27ouLqfK/+3m8G+D7yDhUwrc3CNhjSzGUN1kn7Iv4sWmjflQHenpw==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
@@ -10515,8 +10570,8 @@ packages:
       jest-worker: 27.5.1
       postcss: 8.5.16
       schema-utils: 4.3.3
-      terser: 5.48.0
-      webpack: 5.108.3(postcss@8.5.16)
+      terser: 5.50.0
+      webpack: 5.109.2(postcss@8.5.16)
     dev: false
 
   /mkdirp@1.0.4:
@@ -10764,6 +10819,11 @@ packages:
 
   /node-releases@2.0.50:
     resolution: {integrity: sha512-J6l92tKHX6w8Jy5nO1Vuc01NoIiRGi/d6qBKVxh+IQ8Cr3b6HbVNfKiF8ZpFKufTwpwxMmce2W3iQZ861ZRyTg==}
+    engines: {node: '>=18'}
+    dev: false
+
+  /node-releases@2.0.53:
+    resolution: {integrity: sha512-D9UOmYG3UH1V+ENW56t5QXBwJw1YEY18ruVeus89Rw+SyIgjPkCO84bRzO3uNIYosJbNwiabWVn48o3uJLjxFQ==}
     engines: {node: '>=18'}
     dev: false
 
@@ -11052,7 +11112,7 @@ packages:
       fsevents: 2.3.2
     dev: true
 
-  /plotly.js@2.35.3(mapbox-gl@1.13.3)(webpack@5.108.3):
+  /plotly.js@2.35.3(mapbox-gl@1.13.3)(webpack@5.109.2):
     resolution: {integrity: sha512-7RaC6FxmCUhpD6H4MpD+QLUu3hCn76I11rotRefrh3m1iDvWqGnVqVk9dSaKmRAhFD3vsNsYea0OxnR1rc2IzQ==}
     dependencies:
       '@plotly/d3': 3.8.2
@@ -11069,7 +11129,7 @@ packages:
       color-parse: 2.0.0
       color-rgba: 2.1.1
       country-regex: 1.1.0
-      css-loader: 7.1.4(webpack@5.108.3)
+      css-loader: 7.1.4(webpack@5.109.2)
       d3-force: 1.2.1
       d3-format: 1.4.5
       d3-geo: 1.12.1
@@ -11099,7 +11159,7 @@ packages:
       regl-scatter2d: 3.4.0
       regl-splom: 1.0.14
       strongly-connected-components: 1.0.1
-      style-loader: 4.0.0(webpack@5.108.3)
+      style-loader: 4.0.0(webpack@5.109.2)
       superscript-text: 1.0.0
       svg-path-sdf: 1.1.3
       tinycolor2: 1.6.0
@@ -12234,13 +12294,13 @@ packages:
     resolution: {integrity: sha512-i0TFx4wPcO0FwX+4RkLJi1MxmcTv90jNZgxMu9XRnMXMeFUY1VJlIoXpZunPUvUUqbCT1pg5PEkFqqpcaElNaA==}
     dev: false
 
-  /style-loader@4.0.0(webpack@5.108.3):
+  /style-loader@4.0.0(webpack@5.109.2):
     resolution: {integrity: sha512-1V4WqhhZZgjVAVJyt7TdDPZoPBPNHbekX4fWnCJL1yQukhCeZhJySUL+gL9y6sNdN95uEOS83Y55SqHcP7MzLA==}
     engines: {node: '>= 18.12.0'}
     peerDependencies:
       webpack: ^5.27.0
     dependencies:
-      webpack: 5.108.3(postcss@8.5.16)
+      webpack: 5.109.2(postcss@8.5.16)
     dev: false
 
   /style-mod@4.1.3:
@@ -12331,13 +12391,13 @@ packages:
     engines: {node: '>=6'}
     dev: false
 
-  /terser@5.48.0:
-    resolution: {integrity: sha512-J/9An6vs9Us6wKRriSFXBWdRZapREHqFzdNUKk0pmu804EMR6dr6winwo7e5JDxN4xahxQsuysyYFwlwj4XN/Q==}
+  /terser@5.50.0:
+    resolution: {integrity: sha512-CN9BVxWhgS/hRxtUMjtC2uRWSTcSfQFHMDWma6sKKfIivCD91sM+FOPfvwoaRMqCSrUpe1nv3jDamd9eEQ4y+w==}
     engines: {node: '>=10'}
     hasBin: true
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.17.0
+      acorn: 8.18.0
       commander: 2.20.3
       source-map-support: 0.5.21
     dev: false
@@ -12846,6 +12906,17 @@ packages:
       picocolors: 1.1.1
     dev: false
 
+  /update-browserslist-db@1.3.1(browserslist@4.28.8):
+    resolution: {integrity: sha512-ZZ61DsRsOnakl74HAmp3oSN4aXUmEWXf+i/yv0h7tIBfICc3VdrFErQKUUKPgu3AMsTUMbcongALEN4l6GSUrQ==}
+    hasBin: true
+    peerDependencies:
+      browserslist: '>= 4.21.0'
+    dependencies:
+      browserslist: 4.28.8
+      escalade: 3.2.0
+      picocolors: 1.1.1
+    dev: false
+
   /update-diff@1.1.0:
     resolution: {integrity: sha512-rCiBPiHxZwT4+sBhEbChzpO5hYHjm91kScWgdHf4Qeafs6Ba7MBl+d9GlGv72bcTZQO0sLmtQS1pHSWoCLtN/A==}
     dev: false
@@ -13181,13 +13252,13 @@ packages:
     engines: {node: '>=20'}
     dev: true
 
-  /webpack-sources@3.5.0:
-    resolution: {integrity: sha512-HPuy+uuoTCaaoEoI1LQ3JN9+vrPBvEesnnX1jADHy728cHSMlq4wUc4afYqahq2B1mhQVZxCXOkNTnXltr+2vQ==}
+  /webpack-sources@3.5.1:
+    resolution: {integrity: sha512-jyuiGJdtvY434z5bUZrjz67v76/ePNvFZTp9Mdz29IlH4+GPsgyGjiv0fKI+M7BdkU6ADjulUcKAd3tUK3WlEw==}
     engines: {node: '>=10.13.0'}
     dev: false
 
-  /webpack@5.108.3(postcss@8.5.16):
-    resolution: {integrity: sha512-hOpaCHmQVVY66IVTjofnH14IgSdmod2aquSGHGuYig/OIdWge01Hk2Wt988DZcwXumFUT4+FvJY5N+ikl8o/ww==}
+  /webpack@5.109.2(postcss@8.5.16):
+    resolution: {integrity: sha512-U9/cvLzxObKNEZ9+TtdqrHM5/9z3lgl2c+c4BzbqGxFQvQvBAq87yql5A8pQ+rrMbS496MZJeF5enVBndIy2hw==}
     engines: {node: '>=10.13.0'}
     hasBin: true
     peerDependencies:
@@ -13201,23 +13272,21 @@ packages:
       '@webassemblyjs/ast': 1.14.1
       '@webassemblyjs/wasm-edit': 1.14.1
       '@webassemblyjs/wasm-parser': 1.14.1
-      acorn: 8.17.0
-      acorn-import-phases: 1.0.4(acorn@8.17.0)
-      browserslist: 4.28.4
+      acorn: 8.18.0
+      browserslist: 4.28.8
       chrome-trace-event: 1.0.4
-      enhanced-resolve: 5.24.1
-      es-module-lexer: 2.2.0
+      enhanced-resolve: 5.24.5
+      es-module-lexer: 2.3.2
       eslint-scope: 5.1.1
       events: 3.3.0
       graceful-fs: 4.2.11
-      loader-runner: 4.3.2
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.6.1(postcss@8.5.16)(webpack@5.108.3)
+      minimizer-webpack-plugin: 5.6.1(postcss@8.5.16)(webpack@5.109.2)
       neo-async: 2.6.2
       schema-utils: 4.3.3
       tapable: 2.3.3
       watchpack: 2.5.2
-      webpack-sources: 3.5.0
+      webpack-sources: 3.5.1
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@swc/core'
@@ -13389,6 +13458,19 @@ packages:
 
   /ws@8.21.0:
     resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+    dev: false
+
+  /ws@8.21.3:
+    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
