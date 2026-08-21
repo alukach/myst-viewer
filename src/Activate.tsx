@@ -18,6 +18,7 @@ import { DEFAULT_RENDERERS } from "myst-to-react";
 import { mergeRenderers } from "@myst-theme/providers";
 import { SourceFileKind } from "myst-spec-ext";
 import type { MystRoot } from "./parse";
+import type { CoreOptions, ThebeServer } from "thebe-core";
 
 // thebe-core / thebe-lite bundles are vendored into `public/thebe/` (see
 // scripts/copy-thebe.mjs) and served at `${base}thebe`. The loader injects
@@ -25,10 +26,37 @@ import type { MystRoot } from "./parse";
 // directory. BASE_URL is "/myst-viewer/" in prod and "/" in some test setups.
 const THEBE_PUBLIC_PATH = `${import.meta.env.BASE_URL}thebe`;
 
+// thebe-lite 0.5.0 hard-bundles @jupyterlite/pyodide-kernel 0.4.7, whose
+// defaults are Pyodide v0.27.0 (Python 3.12) and a matching piplite wheel. The
+// kernel is webpack'd into thebe-lite.min.js and can't be changed here, but the
+// Pyodide runtime and piplite wheel it *downloads* are JupyterLite plugin
+// settings, and `connectToJupyterLiteServer` accepts them. thebe-react's default
+// connect path calls it with no arguments, so we go in via `customConnectFn`.
+//
+// ponytail: the ceiling is the 0.4.7 worker, not these URLs. Pyodide's current
+// release is v314.x, which ships ESM-only and the classic `importScripts` worker
+// can't load it; v0.28.3 is the newest the bundled worker can drive. piplite
+// must be bumped in lockstep — 0.4.7's imports `micropip.package_index.
+// fetch_string_and_headers`, removed in the micropip that ships with 0.28, so
+// the kernel dies at startup if only pyodideUrl moves. Verified together:
+// Python 3.13.2, bundled + PyPI wheels install, matplotlib figures render.
+// Delete this whole block when thebe-lite ships a newer pyodide-kernel.
+const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js";
+const PIPLITE = "https://unpkg.com/@jupyterlite/pyodide-kernel@0.7.0";
+const connectLite = (server: ThebeServer) =>
+  server.connectToJupyterLiteServer({
+    litePluginSettings: {
+      "@jupyterlite/pyodide-kernel-extension:kernel": {
+        pyodideUrl: PYODIDE_URL,
+        pipliteUrls: [`${PIPLITE}/pypi/all.json`],
+        pipliteWheelUrl: `${PIPLITE}/pypi/piplite-0.7.0-py3-none-any.whl`,
+      },
+    },
+  });
+
 // A single in-browser JupyterLite (Pyodide) kernel, no Binder/remote server.
-const THEBE_OPTIONS = {
-  useJupyterLite: true,
-  kernelOptions: { kernelName: "python", name: "python" },
+const THEBE_OPTIONS: CoreOptions = {
+  kernelOptions: { kernelName: "python" },
   // Each Activate is a fresh kernel — don't try to restore a saved session.
   savedSessionOptions: { enabled: false },
 };
@@ -48,7 +76,11 @@ export const COMPUTE_RENDERERS = mergeRenderers([
 /** True if the AST has any executable code cell (`.md` or `.ipynb`). */
 export function hasComputeCells(nodes: unknown): boolean {
   if (!Array.isArray(nodes)) return false;
-  for (const node of nodes as Array<{ type?: string; kind?: string; children?: unknown }>) {
+  for (const node of nodes as Array<{
+    type?: string;
+    kind?: string;
+    children?: unknown;
+  }>) {
     if (node?.type === "block" && node?.kind === "notebook-code") return true;
     if (hasComputeCells(node?.children)) return true;
   }
@@ -57,12 +89,24 @@ export function hasComputeCells(nodes: unknown): boolean {
 
 // Jupyter-toolbar-style glyphs (play = activate, fast-forward = run all).
 const PlayIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 16 16"
+    fill="currentColor"
+    aria-hidden
+  >
     <path d="M4 2l10 6-10 6z" />
   </svg>
 );
 const FastForwardIcon = () => (
-  <svg width="16" height="14" viewBox="0 0 18 16" fill="currentColor" aria-hidden>
+  <svg
+    width="16"
+    height="14"
+    viewBox="0 0 18 16"
+    fill="currentColor"
+    aria-hidden
+  >
     <path d="M2 2l8 6-8 6z" />
     <path d="M9 2l8 6-8 6z" />
   </svg>
@@ -173,13 +217,17 @@ function ComputeStatus({ autorun }: { autorun: boolean }) {
   const status = sessionReady ? "ready" : failed ? "error" : "starting";
   let message: string;
   if (sessionReady)
-    message = executing ? "Running cells…" : "Python ready — run the cells below.";
+    message = executing
+      ? "Running cells…"
+      : "Python ready — run the cells below.";
   else if (timedOut)
     message =
       "Python didn’t start in time — the kernel download may have stalled or this " +
       "browser can’t run it.";
   else if (error) message = `Compute error: ${error}`;
-  else message = "Starting Python… booting the in-browser kernel (first run is large).";
+  else
+    message =
+      "Starting Python… booting the in-browser kernel (first run is large).";
 
   const dotColor =
     status === "ready" ? "#16a34a" : status === "error" ? "#dc2626" : "#eab308";
@@ -252,7 +300,12 @@ export function ComputeProviders({
   );
   return (
     <ThebeBundleLoaderProvider loadThebeLite publicPath={THEBE_PUBLIC_PATH}>
-      <ThebeServerProvider connect useJupyterLite options={THEBE_OPTIONS}>
+      <ThebeServerProvider
+        connect
+        useJupyterLite
+        options={THEBE_OPTIONS}
+        customConnectFn={connectLite}
+      >
         <BusyScopeProvider>
           <ExecuteScopeProvider enable contents={contents}>
             <ComputeStatus autorun={autorun} />
